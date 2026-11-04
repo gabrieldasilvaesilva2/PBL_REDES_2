@@ -1,0 +1,63 @@
+{
+    "perfil": {
+        "nome": "pedro",
+        "email": "pedro@gmail.com",
+        "senha": "123",
+        "carro": "fox",
+        "cor_carro": "prata"
+    },
+    "historico_corridas": [
+        {
+            "id_carona": "b3df6a12-b47e-4d40-88e7-7a77b753c605",
+            "ids_caronas": [
+                "b3df6a12-b47e-4d40-88e7-7a77b753c605"
+            ],
+            "status": "ativa",
+            "rota": [
+                "Nanuque",
+                "Campinas"
+            ],
+            "data": "12/12/2026",
+            "horarios_trechos": {
+                "Nanuque": "14:30",
+                "Campinas": "17:00"
+            },
+            "pontos_parada": {
+                "Nanuque": "rua x",
+                "Campinas": "rua y"
+            },
+            "precos_trechos": {
+                "Nanuque -> Campinas": 70.0
+            },
+            "vagas_iniciais": 4,
+            "criada_em": "2026-11-03T11:00:36"
+        }
+    ],
+    "corridas_ativas": [
+        {
+            "id_carona": "b3df6a12-b47e-4d40-88e7-7a77b753c605",
+            "ids_caronas": [
+                "b3df6a12-b47e-4d40-88e7-7a77b753c605"
+            ],
+            "status": "ativa",
+            "rota": [
+                "Nanuque",
+                "Campinas"
+            ],
+            "data": "12/12/2026",
+            "horarios_trechos": {
+                "Nanuque": "14:30",
+                "Campinas": "17:00"
+            },
+            "pontos_parada": {
+                "Nanuque": "rua x",
+                "Campinas": "rua y"
+            },
+            "precos_trechos": {
+                "Nanuque -> Campinas": 70.0
+            },
+            "vagas_iniciais": 4,
+            "criada_em": "2026-11-03T11:00:36"
+        }
+    ]
+}

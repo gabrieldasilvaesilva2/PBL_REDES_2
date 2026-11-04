@@ -1,0 +1,32 @@
+{
+    "id_carona": "dee92af8-204b-4de8-b57b-82f0f7065f48",
+    "servidor": "BA",
+    "motorista": "joao",
+    "email_motorista": "joao@gmail.com",
+    "hash_motorista": "bc6729088c4a2271f55a0eb55136ffe6bb18d81c8859afbe3a9a65edd91ce352",
+    "carro": "gol",
+    "cor_carro": "vermelho",
+    "data": "12/12/2026",
+    "rota": [
+        "Feira de Santana",
+        "Nanuque"
+    ],
+    "horarios_trechos": {
+        "Feira de Santana": "12:00",
+        "Nanuque": "14:00"
+    },
+    "pontos_parada": {
+        "Feira de Santana": "rua y",
+        "Nanuque": "rua x"
+    },
+    "precos_trechos": {
+        "Feira de Santana -> Nanuque": 50.0
+    },
+    "vagas_iniciais": 4,
+    "vagas_por_trecho": {
+        "Feira de Santana -> Nanuque": 4
+    },
+    "passageiros_por_trecho": {
+        "Feira de Santana -> Nanuque": []
+    }
+}

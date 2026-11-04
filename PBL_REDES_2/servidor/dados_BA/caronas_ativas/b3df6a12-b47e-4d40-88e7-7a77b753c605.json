@@ -1,0 +1,32 @@
+{
+    "id_carona": "b3df6a12-b47e-4d40-88e7-7a77b753c605",
+    "servidor": "BA",
+    "motorista": "pedro",
+    "email_motorista": "pedro@gmail.com",
+    "hash_motorista": "bfc3eb8fd7d1141431e7a8e8fc6c148d4c197c5a9bc4a1d08dbd1a76cd1f76c6",
+    "carro": "fox",
+    "cor_carro": "prata",
+    "data": "12/12/2026",
+    "rota": [
+        "Nanuque",
+        "Campinas"
+    ],
+    "horarios_trechos": {
+        "Nanuque": "14:30",
+        "Campinas": "17:00"
+    },
+    "pontos_parada": {
+        "Nanuque": "rua x",
+        "Campinas": "rua y"
+    },
+    "precos_trechos": {
+        "Nanuque -> Campinas": 70.0
+    },
+    "vagas_iniciais": 4,
+    "vagas_por_trecho": {
+        "Nanuque -> Campinas": 4
+    },
+    "passageiros_por_trecho": {
+        "Nanuque -> Campinas": []
+    }
+}

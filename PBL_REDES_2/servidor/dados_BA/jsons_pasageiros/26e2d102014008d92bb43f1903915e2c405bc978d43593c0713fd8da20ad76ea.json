@@ -1,0 +1,95 @@
+{
+    "perfil": {
+        "nome": "ana",
+        "email": "ana@gmail.com",
+        "senha": "123"
+    },
+    "historico_corridas": [
+        {
+            "id_reserva": "97facf3a-d316-42f2-8210-9619989a601e",
+            "tipo": "CONEXAO",
+            "status": "cancelada_pelo_passageiro",
+            "ids_caronas": [
+                "b3df6a12-b47e-4d40-88e7-7a77b753c605",
+                "dee92af8-204b-4de8-b57b-82f0f7065f48"
+            ],
+            "data": "12/12/2026",
+            "trecho_solicitado": "Nanuque até Nanuque",
+            "preco_total": 120.0,
+            "trechos_viagem": [
+                {
+                    "id_carona": "b3df6a12-b47e-4d40-88e7-7a77b753c605",
+                    "servidor": "BA",
+                    "motorista": "pedro",
+                    "carro": "fox",
+                    "cor_carro": "prata",
+                    "trecho": "Nanuque até Campinas",
+                    "horarios": {
+                        "Nanuque": "14:30",
+                        "Campinas": "17:00"
+                    },
+                    "pontos_parada": {
+                        "Nanuque": "rua x",
+                        "Campinas": "rua y"
+                    },
+                    "preco": 70.0
+                },
+                {
+                    "id_carona": "dee92af8-204b-4de8-b57b-82f0f7065f48",
+                    "servidor": "BA",
+                    "motorista": "joao",
+                    "carro": "gol",
+                    "cor_carro": "vermelho",
+                    "trecho": "Feira de Santana até Nanuque",
+                    "horarios": {
+                        "Feira de Santana": "12:00",
+                        "Nanuque": "14:00"
+                    },
+                    "pontos_parada": {
+                        "Feira de Santana": "rua y",
+                        "Nanuque": "rua x"
+                    },
+                    "preco": 50.0
+                }
+            ],
+            "reservado_em": "2026-11-03T14:51:24",
+            "motorista": "pedro e joao",
+            "trecho_1": {
+                "id_carona": "b3df6a12-b47e-4d40-88e7-7a77b753c605",
+                "servidor": "BA",
+                "motorista": "pedro",
+                "carro": "fox",
+                "cor_carro": "prata",
+                "trecho": "Nanuque até Campinas",
+                "horarios": {
+                    "Nanuque": "14:30",
+                    "Campinas": "17:00"
+                },
+                "pontos_parada": {
+                    "Nanuque": "rua x",
+                    "Campinas": "rua y"
+                },
+                "preco": 70.0
+            },
+            "trecho_2": {
+                "id_carona": "dee92af8-204b-4de8-b57b-82f0f7065f48",
+                "servidor": "BA",
+                "motorista": "joao",
+                "carro": "gol",
+                "cor_carro": "vermelho",
+                "trecho": "Feira de Santana até Nanuque",
+                "horarios": {
+                    "Feira de Santana": "12:00",
+                    "Nanuque": "14:00"
+                },
+                "pontos_parada": {
+                    "Feira de Santana": "rua y",
+                    "Nanuque": "rua x"
+                },
+                "preco": 50.0
+            },
+            "encerrada_em": "2026-11-03T14:54:03"
+        }
+    ],
+    "corridas_ativas": []
+}

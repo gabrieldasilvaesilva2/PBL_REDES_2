@@ -1,0 +1,63 @@
+{
+    "perfil": {
+        "nome": "joao",
+        "email": "joao@gmail.com",
+        "senha": "123",
+        "carro": "gol",
+        "cor_carro": "vermelho"
+    },
+    "historico_corridas": [
+        {
+            "id_carona": "dee92af8-204b-4de8-b57b-82f0f7065f48",
+            "ids_caronas": [
+                "dee92af8-204b-4de8-b57b-82f0f7065f48"
+            ],
+            "status": "ativa",
+            "rota": [
+                "Feira de Santana",
+                "Nanuque"
+            ],
+            "data": "12/12/2026",
+            "horarios_trechos": {
+                "Feira de Santana": "12:00",
+                "Nanuque": "14:00"
+            },
+            "pontos_parada": {
+                "Feira de Santana": "rua y",
+                "Nanuque": "rua x"
+            },
+            "precos_trechos": {
+                "Feira de Santana -> Nanuque": 50.0
+            },
+            "vagas_iniciais": 4,
+            "criada_em": "2026-11-03T10:52:49"
+        }
+    ],
+    "corridas_ativas": [
+        {
+            "id_carona": "dee92af8-204b-4de8-b57b-82f0f7065f48",
+            "ids_caronas": [
+                "dee92af8-204b-4de8-b57b-82f0f7065f48"
+            ],
+            "status": "ativa",
+            "rota": [
+                "Feira de Santana",
+                "Nanuque"
+            ],
+            "data": "12/12/2026",
+            "horarios_trechos": {
+                "Feira de Santana": "12:00",
+                "Nanuque": "14:00"
+            },
+            "pontos_parada": {
+                "Feira de Santana": "rua y",
+                "Nanuque": "rua x"
+            },
+            "precos_trechos": {
+                "Feira de Santana -> Nanuque": 50.0
+            },
+            "vagas_iniciais": 4,
+            "criada_em": "2026-11-03T10:52:49"
+        }
+    ]
+}
