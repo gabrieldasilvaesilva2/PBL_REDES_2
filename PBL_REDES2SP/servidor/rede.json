@@ -1,5 +1,0 @@
-{
-    "BA": {"url_p2p": "http://localhost:5001", "porta_clientes": 12345},
-    "MG": {"url_p2p": "http://localhost:5002", "porta_clientes": 12346},
-    "SP": {"url_p2p": "http://localhost:5003", "porta_clientes": 12347}
-}
