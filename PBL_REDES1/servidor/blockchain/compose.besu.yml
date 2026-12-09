@@ -1,0 +1,27 @@
+services:
+  besu-ba:
+    image: hyperledger/besu:24.12.0
+    container_name: besu-ba
+    command: ["--data-path=/data","--genesis-file=/config/genesis.json","--node-private-key-file=/config/keys/ba/key","--rpc-http-enabled=true","--rpc-http-host=0.0.0.0","--rpc-http-port=8545","--rpc-http-api=ETH,NET,WEB3,IBFT,ADMIN","--host-allowlist=*","--rpc-http-cors-origins=*","--p2p-port=30303"]
+    volumes: ["./config:/config:ro","./data/ba:/data"]
+    ports: ["8545:8545","30303:30303"]
+    networks: [besu]
+  besu-mg:
+    image: hyperledger/besu:24.12.0
+    container_name: besu-mg
+    command: ["--data-path=/data","--genesis-file=/config/genesis.json","--node-private-key-file=/config/keys/mg/key","--rpc-http-enabled=true","--rpc-http-host=0.0.0.0","--rpc-http-port=8545","--rpc-http-api=ETH,NET,WEB3,IBFT,ADMIN","--host-allowlist=*","--rpc-http-cors-origins=*","--p2p-port=30303","--bootnodes=enode://BA_ENODE@besu-ba:30303"]
+    volumes: ["./config:/config:ro","./data/mg:/data"]
+    ports: ["8546:8545"]
+    depends_on: [besu-ba]
+    networks: [besu]
+  besu-sp:
+    image: hyperledger/besu:24.12.0
+    container_name: besu-sp
+    command: ["--data-path=/data","--genesis-file=/config/genesis.json","--node-private-key-file=/config/keys/sp/key","--rpc-http-enabled=true","--rpc-http-host=0.0.0.0","--rpc-http-port=8545","--rpc-http-api=ETH,NET,WEB3,IBFT,ADMIN","--host-allowlist=*","--rpc-http-cors-origins=*","--p2p-port=30303","--bootnodes=enode://BA_ENODE@besu-ba:30303"]
+    volumes: ["./config:/config:ro","./data/sp:/data"]
+    ports: ["8547:8545"]
+    depends_on: [besu-ba]
+    networks: [besu]
+networks:
+  besu:
+    driver: bridge

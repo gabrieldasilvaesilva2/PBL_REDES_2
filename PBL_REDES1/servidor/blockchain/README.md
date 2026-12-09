@@ -1,33 +1,47 @@
-# Fase 3 — camada blockchain (Besu)
+# Fase 3 — blockchain Besu integrada ao PBL_REDES1
 
-Esta pasta contém o contrato Solidity do crédito VaiJunto e os scripts Python de integração. O contrato mantém o saldo, o escrow das reservas, a liberação/devolução do pagamento e a reputação. Os JSONs existentes continuam guardando dados operacionais da aplicação; não são a fonte de verdade financeira.
+## O que foi adicionado
+- Contrato `CreditosCarona.sol`: emissão de 2.000 VJ para passageiro uma única vez, registro de carteira de motorista sem emissão, saldo, escrow, pagamento, devolução, avaliação e ocorrência.
+- Serviço Python Web3.py para carteiras locais e transações.
+- Script de compilação/implantação.
+- Compose inicial com três nós Besu (BA/MG/SP).
 
-## Parâmetros acordados
-- 3 nós Hyperledger Besu (BA, MG e SP), com uma rede privada QBFT.
-- Cada passageiro recebe **2.000 VJ uma única vez** ao cadastrar a conta on-chain.
-- A reserva coloca o valor em garantia (escrow); a conclusão paga o motorista; o cancelamento devolve o crédito.
-- Avaliações e ocorrências são registradas no livro-razão.
+## Atenção: configuração da rede
+O compose é o esqueleto dos três nós. Antes de iniciar, gere as chaves dos validadores e o genesis QBFT correspondente e preencha os arquivos de configuração indicados. O compose não deve ser considerado pronto para produção. O projeto não implementa tolerância bizantina: três validadores atendem o cenário de laboratório solicitado, mas não toleram falhas bizantinas.
 
-## Importante sobre os três validadores
-QBFT continua sendo um protocolo de prova de autoridade com votação entre validadores. Com três validadores, a rede serve para o cenário acadêmico sem requisito de tolerância bizantina, mas **não oferece tolerância a falhas bizantinas**. Se mais de um validador ficar indisponível, a produção de blocos pode parar. Não use esta configuração em produção.
+## Requisitos
+Python 3.11+ e Docker Desktop. Instale dependências:
+```bash
+pip install -r blockchain/requirements.txt
+```
 
-## Endereços e chaves
-Nunca publique chaves privadas. As carteiras dos usuários devem ficar em arquivos locais ignorados pelo Git. As chaves dos validadores também devem permanecer apenas nos volumes Docker locais.
+## Carteiras e segurança
+A integração cria carteiras custodiais em `blockchain/carteiras/<hash>.json`. Elas são segredos locais e estão no `.gitignore`. Não versionar chaves privadas. Configure `BESU_ADMIN_PRIVATE_KEY` e `BESU_RPC_URL` no ambiente local. O administrador registra os endereços e decide se a conta é passageiro (recebe 2.000 VJ) ou motorista (saldo inicial zero).
 
-## Integração
-A aplicação Python usa Web3.py para assinar transações e consultar o contrato. Configure:
-- `BESU_RPC_URL`: endpoint JSON-RPC do nó local (ex.: `http://besu-ba:8545`).
-- `BESU_CHAIN_ID`: chain ID da rede.
-- `BESU_CONTRACT_ADDRESS`: endereço do contrato implantado.
-- `BESU_ADMIN_PRIVATE_KEY`: chave administrativa usada somente para implantação/configuração.
+## Implantação do contrato
+Com um Besu QBFT ativo e uma conta administrativa financiada:
+```bash
+python blockchain/scripts/deploy.py
+```
+O script cria `blockchain/artifacts/CreditosCarona.abi.json` e `address.json`. Configure o endereço RPC no processo do servidor.
 
-Compile e implante o contrato com o script de implantação da pasta `scripts`; depois configure o endereço e ABI gerados para a aplicação.
+## Integração no fluxo da aplicação
+O módulo `blockchain/servico.py` expõe:
+- `registrar_usuario(hash_email, email, tipo)`
+- `reservar(id_reserva, hash_motorista, hash_passageiro, valor_creditos)`
+- `finalizar(id_reserva, hash_usuario)`
+- `cancelar(id_reserva, hash_usuario)`
+- `saldo(hash_email)`
+- `avaliar(id_reserva, hash_email, nota)`
 
-## Estados financeiros
-`EmGarantia -> Pago` ocorre na conclusão da viagem; `EmGarantia -> Devolvido` ocorre no cancelamento permitido. Uma reserva não pode ser paga e devolvida duas vezes. A reputação só aceita avaliação após pagamento e uma avaliação por reserva.
+A camada TCP existente continua responsável pelo cadastro, busca e exibição de caronas. O chamador deve executar a transação financeira e só confirmar a operação local após confirmação on-chain. A reconciliação entre JSON e blockchain deve ser tratada em caso de timeout: uma transação enviada pode ter sido minerada mesmo se o cliente não recebeu a resposta.
 
-## Limites do protótipo
-- O contrato não decide se uma viagem realmente ocorreu: a aplicação registra a ação de conclusão.
-- A confirmação de pagamento depende de transação incluída e confirmada na blockchain.
-- Os arquivos JSON de perfis ainda contêm credenciais da aplicação legada; não os exponha nem os publique.
-- Este protótipo é acadêmico, não auditado e não adequado a créditos com valor monetário real.
+## Regras financeiras
+- Reserva: crédito sai do passageiro e fica em escrow.
+- Conclusão: passageiro ou motorista chama `finalizar`; valor vai ao motorista.
+- Cancelamento: passageiro ou motorista chama `cancelar`; valor retorna ao passageiro.
+- Avaliação: passageiro avalia de 1 a 5 após pagamento; uma avaliação por reserva.
+- Valores em VJ usam 18 casas decimais no contrato; o serviço converte créditos inteiros/decimais.
+
+## Limitações acadêmicas
+O contrato não prova que a viagem aconteceu. A conclusão é uma declaração de uma das partes autorizadas. O cadastro on-chain depende da chave administrativa. Esta versão é uma base de integração educacional, não foi auditada e não deve receber dinheiro real.

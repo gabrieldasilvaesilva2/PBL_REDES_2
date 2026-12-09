@@ -1,0 +1,8 @@
+carteiras/
+artifacts/address.json
+artifacts/*.abi.json
+config/keys/
+data/
+.env
+__pycache__/
+*.pyc
